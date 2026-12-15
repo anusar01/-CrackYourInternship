@@ -11,15 +11,12 @@
  */
 class Solution {
 public:
-    bool hasPathSum(TreeNode* node, int targetSum) {
-        //root to leaf saare calculate kr
-        if(node==nullptr){
-            return false;
+    bool hasPathSum(TreeNode* root, int targetSum) {
+        if(!root){ return false;}
+        if(root->left==nullptr && root->right==nullptr){
+            return targetSum-root->val==0;
         }
-        if(node->left==nullptr && node->right==nullptr && targetSum-node->val==0){
-            return true;
-        }
-        targetSum-=node->val;
-        return hasPathSum(node->left,targetSum)||hasPathSum(node->right,targetSum);
+        targetSum-=root->val;
+        return hasPathSum(root->left,targetSum)|| hasPathSum(root->right,targetSum);
     }
 };
