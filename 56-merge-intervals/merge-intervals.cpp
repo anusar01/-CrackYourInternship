@@ -1,24 +1,22 @@
 class Solution {
 public:
-    vector<vector<int>> merge(vector<vector<int>>& arr) {
-        vector<vector<int>> ans;
-        sort(arr.begin(),arr.end());
-        int n=arr.size();
+    vector<vector<int>> merge(vector<vector<int>>& intervals) {
+        vector<vector<int>> res;
+        sort(intervals.begin(),intervals.end());
+        int n=intervals.size();
         for(int i=0;i<n;i++){
-            int start=arr[i][0];
-            int end=arr[i][1];
-            if(!ans.empty() && end<=ans.back()[1]){
-                continue;
-            }
+            int start=intervals[i][0];
+            int end=intervals[i][1];
+            if(!res.empty() && res.back()[1]>=end){continue;}
             for(int j=i+1;j<n;j++){
-                if(arr[j][0]<=end){
-                    end=max(end,arr[j][1]);
+                if(end>=intervals[j][0]){
+                    end=max(end,intervals[j][1]);
                 }else{
                     break;
                 }
             }
-            ans.push_back({start,end});
+            res.push_back({start,end});
         }
-        return ans;
+        return res;
     }
 };
